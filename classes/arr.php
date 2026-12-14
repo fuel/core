@@ -482,14 +482,16 @@ class Arr
 	 *
 	 * @param   array     $array    the array to filter.
 	 * @param   callback  $callback the callback that determines whether or not a value is filtered
+	 * @param   int       $mode     the array filter mode (VALUE = 0, BOTH = 1, KEY = 2)
 	 * @return  array
 	 */
 	public static function filter_recursive($array, $callback = null, $mode = 0)
 	{
 		// force a valid mode value
-		if ($mode != ARRAY_FILTER_USE_KEY and $mode != ARRAY_FILTER_USE_BOTH)
+		if ($mode !== 0 and $mode !== ARRAY_FILTER_USE_KEY and $mode !== ARRAY_FILTER_USE_BOTH)
 		{
-			$mode = ARRAY_FILTER_USE_KEY;
+			// default is ARRAY_FILTER_USE_VALUE (constant for reference, it does not exist)
+			$mode = 0;
 		}
 
 		foreach ($array as &$value)
