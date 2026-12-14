@@ -891,8 +891,16 @@ class Fieldset
 		// update the pagination count
 		$min_row = 0;
 		$max_row = count($parent->{$relation});
-		if ($pagination)
+		if ($this->tabular_form_pagination)
 		{
+			// check if we have space for blanks
+			$free = $max_row % $this->tabular_form_pagination->per_page;
+
+			if ($free <= $blanks)
+			{
+				$this->tabular_form_pagination->per_page -= $blanks;
+			}
+
 			// add the total line count to the pagination object
 			$this->tabular_form_pagination->total_items = $max_row + $blanks;
 
